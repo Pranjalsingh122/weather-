@@ -1,0 +1,174 @@
+/* Variables */
+:root {
+  --text-light: #f0f0f0;
+  --text-dark: #222;
+  --bg-day-start: #87ceeb;
+  --bg-day-end: #f0f9ff;
+  --bg-night-start: #141e30;
+  --bg-night-end: #243b55;
+}
+
+/* Reset & basics */
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  padding: 0;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  color: var(--text-dark);
+  overflow-x: hidden;
+  overflow-y: auto;
+  background: var(--bg-day-start);
+  position: relative;
+  min-height: 100vh;
+}
+
+/* Background gradient */
+.animated-bg {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: linear-gradient(135deg, var(--bg-day-start), var(--bg-day-end));
+  animation: bgGradient 20s ease-in-out infinite alternate;
+  z-index: -3;
+}
+
+/* Clouds background */
+.clouds-bg {
+  position: fixed;
+  top: 0; left: 0;
+  width: 200vw;  /* double width for smooth horizontal animation */
+  height: 100vh;
+  background: url('https://www.transparenttextures.com/patterns/clouds.png') repeat-x center center;
+  background-size: cover;
+  opacity: 0.3;
+  animation: driftClouds 120s linear infinite;
+  pointer-events: none;
+  z-index: -2;
+}
+
+/* Rain overlay */
+#rain-overlay {
+  pointer-events: none;
+  position: fixed;
+  top: 0; left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: -1;
+  display: none; /* initially hidden */
+}
+
+/* Container and content */
+main {
+  padding: 2rem 1rem;
+  max-width: 400px;
+  margin: 0 auto;
+  position: relative;
+  z-index: 10;
+}
+
+.container {
+  background: rgba(255, 255, 255, 0.85);
+  border-radius: 1rem;
+  padding: 2rem 1.5rem;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+  text-align: center;
+}
+
+h1 {
+  margin-bottom: 1rem;
+  font-weight: 700;
+  color: #1a1a1a;
+}
+
+input {
+  width: 70%;
+  padding: 0.6rem 0.9rem;
+  font-size: 1rem;
+  border: 2px solid #aaa;
+  border-radius: 0.5rem;
+  transition: border-color 0.3s ease;
+  margin-bottom: 1rem;
+}
+
+input:focus {
+  outline: none;
+  border-color: #4a90e2;
+}
+
+button {
+  padding: 0.6rem 1.2rem;
+  font-size: 1rem;
+  border: none;
+  background-color: #4a90e2;
+  color: white;
+  border-radius: 0.5rem;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+button:hover {
+  background-color: #357ABD;
+}
+
+#weather-card {
+  margin-top: 1.5rem;
+  font-size: 1.1rem;
+  line-height: 1.5;
+  color: #222;
+}
+
+.hidden {
+  display: none;
+}
+
+.error {
+  color: red;
+  margin-top: 1rem;
+  font-weight: 600;
+}
+
+/* Animations */
+@keyframes bgGradient {
+  0% {
+    background: linear-gradient(135deg, var(--bg-day-start), var(--bg-day-end));
+  }
+  100% {
+    background: linear-gradient(135deg, var(--bg-night-start), var(--bg-night-end));
+  }
+}
+
+@keyframes driftClouds {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+/* Rain drop styles */
+.rain-drop {
+  position: absolute;
+  width: 2px;
+  height: 15px;
+  background: rgba(174,194,224,0.5);
+  border-radius: 50%;
+  animation-name: fall;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  opacity: 0.2;
+}
+
+@keyframes fall {
+  0% {
+    transform: translateY(-20px);
+    opacity: 0.6;
+  }
+  100% {
+    transform: translateY(100vh);
+    opacity: 0;
+  }
+}
